@@ -1,0 +1,12 @@
+{
+  "name": "quick-translate-hotkey-chrome",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Development scripts for the Quick Translate Hotkey Chrome extension. The extension itself has no dependencies and no build step.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "node scripts/package.js"
+  }
+}

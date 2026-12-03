@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quick Translate Hotkey</title>
+  <link rel="stylesheet" href="page.css">
+  <style>
+    body { width: 380px; padding: 12px 14px; }
+    .bar { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    .bar .dir { flex: 1; }
+    #swap { padding: 0 8px; font-size: 16px; line-height: 1.4; }
+    textarea { resize: vertical; min-height: 72px; margin: 8px 0; }
+    #result { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; margin: 0; }
+    #out { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+    #out[hidden], #setup[hidden] { display: none; }
+    .foot { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; }
+    .foot button { border: 0; padding: 0; color: var(--accent); background: none; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="dir" id="dir"></span>
+    <button type="button" id="swap" title="Swap direction" aria-label="Swap direction">⇄</button>
+  </div>
+  <textarea id="text" spellcheck="true"></textarea>
+  <div class="row">
+    <button type="button" class="primary" id="go">Translate</button>
+    <span class="muted">Enter: translate · Shift+Enter: new line</span>
+  </div>
+  <div class="status error" id="error" role="alert"></div>
+  <p id="setup" hidden><button type="button" id="setupBtn">Open Options</button></p>
+  <div id="out" hidden>
+    <p id="result"></p>
+    <div class="row" style="justify-content: flex-end; margin-top: 6px"><button type="button" id="copy">Copy</button></div>
+  </div>
+  <div class="foot">
+    <span class="muted">On any page: select text and press <kbd id="shortcut">Alt+Q</kbd></span>
+    <button type="button" id="options">Options</button>
+  </div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

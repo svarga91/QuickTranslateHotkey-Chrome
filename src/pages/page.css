@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --fg: #202124; --muted: #5f6368; --bg: #fff; --line: #dadce0; --accent: #1a73e8; --error: #b3261e; --ok: #188038;
+  --hover: #f1f3f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e8eaed; --muted: #9aa0a6; --bg: #202124; --line: #5f6368; --accent: #8ab4f8; --error: #f2b8b5; --ok: #81c995; --hover: #35363a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--fg); background: var(--bg); }
+h1 { font-size: 20px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+h1 img { width: 32px; height: 32px; }
+h2 { font-size: 15px; margin: 28px 0 8px; }
+p { margin: 6px 0; }
+a { color: var(--accent); }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.help, .muted { color: var(--muted); font-size: 13px; font-weight: normal; }
+input[type=text], input[type=password], textarea {
+  font: inherit; color: inherit; background: transparent; width: 100%;
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; outline: none;
+}
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+input.invalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 6px 14px;
+  border: 1px solid var(--line); background: transparent; color: var(--accent);
+}
+button:hover { background: var(--hover); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button.primary:hover { filter: brightness(1.08); }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.status { font-size: 13px; min-height: 1.5em; margin-top: 6px; white-space: pre-wrap; }
+.status.error { color: var(--error); }
+.status.ok { color: var(--ok); }
+kbd { font: 12px/1 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; }

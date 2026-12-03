@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Translate Hotkey: Options</title>
+  <link rel="stylesheet" href="page.css">
+  <style>
+    main { max-width: 640px; margin: 32px auto; padding: 0 20px 40px; }
+    .langs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .langs input { max-width: 200px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><img src="../../images/icon-128.png" alt="">Quick Translate Hotkey</h1>
+  <p class="muted">Select text and press <kbd id="shortcut1">Alt+Q</kbd> to see it in your language. With nothing selected, <kbd id="shortcut2">Alt+Q</kbd> lets you type in your language and puts the translation where you were typing.</p>
+
+  <h2>Google Cloud Translation API key</h2>
+  <p class="help">Required. The extension doesn't translate anything without your own key.
+    <a href="https://github.com/svarga91/QuickTranslateHotkey-Chrome#get-a-google-api-key" target="_blank" rel="noopener">How to get a key</a>.
+    The key is kept only on this computer and is sent only to Google.</p>
+  <label for="key">API key <span class="help" id="keyState"></span></label>
+  <div class="row">
+    <input type="password" id="key" autocomplete="off" spellcheck="false" style="flex: 1; min-width: 240px">
+    <button type="button" class="primary" id="saveKey">Save</button>
+    <button type="button" id="removeKey">Remove</button>
+  </div>
+  <div class="status" id="keyStatus" role="status"></div>
+
+  <h2>Languages</h2>
+  <p class="help">Use language codes that Google Translate supports, for example <code>en</code>, <code>de</code>, <code>sk</code>, <code>pt-BR</code>, <code>zh-TW</code>.</p>
+  <div class="langs">
+    <div>
+      <label for="from">From <span class="help" id="fromName"></span></label>
+      <input type="text" id="from" list="codes" autocomplete="off" spellcheck="false" placeholder="en">
+      <p class="help">Language of the text you select. Typed text is translated into it. <code>auto</code> detects the language of selected text (typing then needs a real code).</p>
+    </div>
+    <div>
+      <label for="to">To (your language) <span class="help" id="toName"></span></label>
+      <input type="text" id="to" list="codes" autocomplete="off" spellcheck="false" placeholder="sk">
+      <p class="help">Selected text is translated into it, and the typing box expects text in it.</p>
+    </div>
+  </div>
+  <datalist id="codes"></datalist>
+  <div class="row" style="margin-top: 12px">
+    <button type="button" class="primary" id="saveLangs">Save languages</button>
+    <button type="button" id="test">Test translation</button>
+  </div>
+  <div class="status" id="langStatus" role="status"></div>
+
+  <h2>Shortcut</h2>
+  <p>Current shortcut: <kbd id="shortcut3">Alt+Q</kbd> <span class="muted" id="shortcutNote"></span></p>
+  <p><button type="button" id="shortcuts">Change shortcut…</button></p>
+  <p class="help">Opens <code>chrome://extensions/shortcuts</code>. If another extension already uses the same keys, Chrome leaves this one without a shortcut; pick another there.</p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>
